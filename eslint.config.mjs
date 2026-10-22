@@ -10,7 +10,7 @@ const tailwindCssPath = path.join(dirname, 'src/css/custom.css')
 
 export default [
   {
-    ignores: ['.docusaurus', 'build'],
+    ignores: ['.docusaurus', 'build', '**/.obsidian/**'],
   },
   {
     settings: {

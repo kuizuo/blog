@@ -24,7 +24,7 @@
 
 ## 运行环境和命令
 
-使用 pnpm，仓库声明的包管理器是 `pnpm@9.15.4`。`package.json` 里声明 Node 版本为 `>=24.0`，CI 也应保持 Node 24 或更高版本。
+使用 pnpm，仓库声明的包管理器和 Node 最低版本以 `package.json` 为准，CI 使用的 Node 版本也应满足该要求。
 
 常用命令：
 

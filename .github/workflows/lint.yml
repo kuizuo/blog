@@ -15,7 +15,7 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [24.x]
+        node-version: [26.12.1]
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
