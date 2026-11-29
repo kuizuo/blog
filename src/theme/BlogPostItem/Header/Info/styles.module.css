@@ -1,0 +1,27 @@
+.aiBadge {
+  display: inline-flex;
+  align-self: center;
+  align-items: center;
+  gap: 0.25rem;
+  margin-inline-start: 0.2rem;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ifm-color-primary) 7%, transparent);
+  color: color-mix(in srgb, var(--ifm-font-color-base) 70%, var(--ifm-color-primary));
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.35;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.aiBadge:hover,
+.aiBadge:focus-visible {
+  background: color-mix(in srgb, var(--ifm-color-primary) 14%, transparent);
+}
+
+.aiBadge:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

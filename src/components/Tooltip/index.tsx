@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react'
 import ReactDOM from 'react-dom'
+import type { Placement } from '@popperjs/core'
 import { usePopper } from 'react-popper'
 import styles from './styles.module.css'
 
@@ -7,17 +8,19 @@ interface Props {
   anchorEl?: HTMLElement | string
   id: string
   text: string
+  placement?: Placement
   delay?: number
   children: React.ReactElement
 }
 
-export default function Tooltip({ children, id, anchorEl, text, delay }: Props): JSX.Element {
+export default function Tooltip({ children, id, anchorEl, text, delay, placement = 'bottom' }: Props): JSX.Element {
   const [open, setOpen] = useState(false)
   const [referenceElement, setReferenceElement] = useState<HTMLElement | null>(null)
   const [popperElement, setPopperElement] = useState<HTMLElement | null>(null)
   const [arrowElement, setArrowElement] = useState<HTMLElement | null>(null)
   const [container, setContainer] = useState<Element | null>(null)
   const { styles: popperStyles, attributes } = usePopper(referenceElement, popperElement, {
+    placement,
     modifiers: [
       {
         name: 'arrow',

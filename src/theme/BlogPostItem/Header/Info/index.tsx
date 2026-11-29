@@ -2,11 +2,13 @@ import { translate } from '@docusaurus/Translate'
 import { useBlogPost } from '@docusaurus/plugin-content-blog/client'
 import { usePluralForm } from '@docusaurus/theme-common'
 import { useDateTimeFormat } from '@docusaurus/theme-common/internal'
+import Tooltip from '@site/src/components/Tooltip'
 import { cn } from '@site/src/lib/utils'
 import type { Props } from '@theme/BlogPostItem/Header/Info'
 
 import { Icon } from '@iconify/react'
 import Tag from '@site/src/theme/Tag'
+import styles from './styles.module.css'
 
 // Very simple pluralization: probably good enough for now
 function useReadingTimePlural() {
@@ -42,7 +44,7 @@ function DateTime({ date, formattedDate }: { date: string, formattedDate: string
 }
 
 export default function BlogPostItemHeaderInfo({ className }: Props): JSX.Element {
-  const { metadata } = useBlogPost()
+  const { metadata, frontMatter } = useBlogPost()
   const { date, tags, readingTime } = metadata
 
   const tagsExists = tags.length > 0
@@ -87,6 +89,21 @@ export default function BlogPostItemHeaderInfo({ className }: Props): JSX.Elemen
           <Icon icon="ri:time-line" />
           <ReadingTime readingTime={readingTime} />
         </div>
+      )}
+      {'aiWritten' in frontMatter && frontMatter.aiWritten === true && (
+        <Tooltip
+          id={`ai-written-${metadata.permalink}`}
+          placement="top"
+          text={translate({
+            id: 'blog.post.aiWritten.description',
+            message: '正文由 AI 所撰写，我做了适当补充删减。',
+          })}
+        >
+          <span className={styles.aiBadge} tabIndex={0}>
+            <Icon icon="ri:sparkling-line" aria-hidden="true" />
+            {translate({ id: 'blog.post.aiWritten', message: 'AI 撰写' })}
+          </span>
+        </Tooltip>
       )}
     </div>
   )

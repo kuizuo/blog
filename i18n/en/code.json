@@ -1,4 +1,10 @@
 {
+  "blog.post.aiWritten": {
+    "message": "AI-written"
+  },
+  "blog.post.aiWritten.description": {
+    "message": "AI drafted this article from project conversations. I added and trimmed parts of the text."
+  },
   "homepage.hero.greet": {
     "message": "Hello! I'm ",
     "description": "hero greet"
