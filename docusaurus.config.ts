@@ -4,6 +4,8 @@ import { themes } from 'prism-react-renderer'
 import { siteInfo } from './data/site'
 import type { GiscusConfig } from './src/components/Comment'
 
+const isDev = process.env.NODE_ENV === 'development'
+
 const config: Config = {
   title: '愧怍',
   url: siteInfo.url,
@@ -188,6 +190,16 @@ const config: Config = {
           postcssOptions.plugins.push(require('@tailwindcss/postcss'))
           return postcssOptions
         },
+        configureWebpack() {
+          if (!isDev) return {}
+          return {
+            resolve: {
+              alias: {
+                [require.resolve('@docusaurus/plugin-pwa/lib/registerSw.js')]: false,
+              },
+            },
+          }
+        },
       }
     },
     async function injectMotto() {
@@ -257,8 +269,8 @@ Love what you do and do what you love.
     },
     faster: {
       ssgWorkerThreads: true,
-      rspackBundler: true,
-      rspackPersistentCache: true,
+      rspackBundler: !isDev,
+      rspackPersistentCache: !isDev,
       gitEagerVcs: true,
     },
   },
