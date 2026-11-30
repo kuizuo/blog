@@ -1,11 +1,13 @@
 .page {
   --collection-surface: color-mix(in srgb, var(--ifm-color-primary) 3%, var(--content-background));
   --collection-border: color-mix(in srgb, var(--ifm-border-color) 92%, var(--ifm-color-primary));
-  --collection-muted: color-mix(in srgb, var(--ifm-heading-color) 72%, var(--content-background));
+  --collection-muted: color-mix(in srgb, var(--ifm-heading-color) 68%, var(--content-background));
   position: relative;
   isolation: isolate;
   flex: 1;
   background: var(--content-background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 @media (max-width: 570px) {

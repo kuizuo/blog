@@ -23,12 +23,16 @@ function Post({ content, viewType }: { content: PropBlogPostContent, viewType: V
       layoutDependency={viewType}
       transition={{ layout: { duration: 0.28, ease: [0.16, 1, 0.3, 1] } }}
     >
+      <div className={styles.meta}>
+        <time className={styles.date} dateTime={date}>{date.slice(0, 10)}</time>
+        {typeof readingTime === 'number' && (
+          <span className={styles.readingTime}><ReadingTime readingTime={readingTime} /></span>
+        )}
+        {Boolean(frontMatter.sticky) && (
+          <span className={styles.pinned}><Translate id="blog.post.pinned">置顶</Translate></span>
+        )}
+      </div>
       <div className={styles.body}>
-        <div className={styles.meta}>
-          <time dateTime={date}>{date.slice(0, 10)}</time>
-          {typeof readingTime === 'number' && <span><ReadingTime readingTime={readingTime} /></span>}
-          {Boolean(frontMatter.sticky) && <span className={styles.pinned}><Translate id="blog.post.pinned">置顶</Translate></span>}
-        </div>
         <h2 className={styles.title}>
           <Link to={permalink} className={styles.titleLink}>{title}</Link>
         </h2>
